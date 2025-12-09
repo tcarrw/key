@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEY · Illumina</title>
+<meta name="color-scheme" content="dark">
+<style>
+:root {
+  --violet:#6d4aff;
+  --pearl:#e8e6ff;
+  --bg:#0b0a11;
+  --ink:#f4f3ff;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+#wrap {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:32px;
+}
+
+#keytext {
+  font-size:14px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  opacity:0.8;
+}
+
+#ring {
+  width:180px;
+  height:180px;
+  position:relative;
+}
+
+#circle {
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--pearl), var(--violet) 70%);
+  position:absolute;
+  top:0;
+  left:0;
+  transform-origin:center;
+  transition:transform 0.14s ease-out;
+}
+
+#split {
+  width:100%;
+  height:100%;
+  position:absolute;
+  top:0;
+  left:0;
+
+  background:
+    linear-gradient(to right,
+      transparent calc(50% - 1px),
+      rgba(0,0,0,0.7) 50%,
+      transparent calc(50% + 1px)
+    );
+  border-radius:50%;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+<div id="wrap">
+  <div id="ring">
+    <div id="circle"></div>
+    <div id="split"></div>
+  </div>
+  <div id="keytext">KEY</div>
+</div>
+
+<script>
+const circle = document.getElementById("circle");
+
+function snap() {
+  circle.style.transform = "rotate(10deg)";
+  setTimeout(()=>{ circle.style.transform = "rotate(0deg)"; }, 120);
+}
+
+document.getElementById("ring").addEventListener("click", snap);
+</script>
+</body>
+</html>
